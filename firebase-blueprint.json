@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public portfolio profile, social links, Instagram handle, and storytelling copy managed by the admin.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 80 },
+        "roleLine": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "instagramUrl": { "type": "string", "maxLength": 220 },
+        "telegramHandle": { "type": "string", "maxLength": 60 },
+        "telegramUrl": { "type": "string", "maxLength": 220 },
+        "githubUrl": { "type": "string", "maxLength": 220 },
+        "bioShort": { "type": "string", "maxLength": 360 },
+        "quote": { "type": "string", "maxLength": 240 },
+        "aboutStory": { "type": "string", "maxLength": 1500 },
+        "detoxName": { "type": "string", "maxLength": 60 },
+        "detoxTagline": { "type": "string", "maxLength": 320 },
+        "detoxUrl": { "type": "string", "maxLength": 240 },
+        "announcementText": { "type": "string", "maxLength": 160 },
+        "spotlightQuote": { "type": "string", "maxLength": 180 },
+        "enableIntro": { "type": "boolean" },
+        "showDetoxBanner": { "type": "boolean" },
+        "showGojoSpotlight": { "type": "boolean" },
+        "showCommandBar": { "type": "boolean" },
+        "showGallery": { "type": "boolean" },
+        "showQuotes": { "type": "boolean" },
+        "showProjects": { "type": "boolean" },
+        "showContact": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "roleLine",
+        "location",
+        "email",
+        "instagramHandle",
+        "instagramUrl",
+        "githubUrl",
+        "bioShort",
+        "quote",
+        "aboutStory",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project showcase item created and managed by the admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "filterGroup": { "type": "string", "enum": ["web", "ui", "app"] },
+        "year": { "type": "string", "maxLength": 10 },
+        "image": { "type": "string", "maxLength": 500 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "challenge": { "type": "string", "maxLength": 500 },
+        "stack": { "type": "array", "description": "Up to 10 short technology or skill labels." },
+        "liveUrl": { "type": "string", "maxLength": 260 },
+        "sourceUrl": { "type": "string", "maxLength": 260 },
+        "featured": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "filterGroup",
+        "year",
+        "image",
+        "summary",
+        "challenge",
+        "stack",
+        "liveUrl",
+        "sourceUrl",
+        "featured",
+        "isPublic",
+        "order",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inquiry submitted by a visitor through the Collaborate contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "SiteSettings" },
+      "description": "Public portfolio site settings (Instagram ID, bio, quote, story) editable strictly by admin."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "Public showcase projects managed strictly by admin."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "ContactMessage" },
+      "description": "Visitor contact form messages writable by anyone, readable and deletable strictly by admin."
+    }
+  }
+}

@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Big Shoulders Display", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #060608;
+  --color-charcoal: #0D0D10;
+  --color-surface: #131317;
+  --color-silver: #E5E7EB;
+  --color-silver-dim: #9CA3AF;
+  --color-silver-muted: #6B7280;
+  --color-hairline: #232329;
+}
+
+@layer base {
+  html {
+    background-color: #060608;
+    color: #E5E7EB;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #060608;
+    color: #E5E7EB;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+/* Soft monochrome silver radial mist vignette */
+.silver-atmosphere {
+  background:
+    radial-gradient(circle at 20% 14%, rgba(229, 231, 235, 0.06) 0%, rgba(6, 6, 8, 0) 45%),
+    radial-gradient(circle at 80% 24%, rgba(156, 163, 175, 0.05) 0%, rgba(6, 6, 8, 0) 42%),
+    radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.04) 0%, rgba(6, 6, 8, 0) 44%);
+}
+
+/* Subtle tactile film grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+}
+
+.hero-masthead {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+}
+
+/* Liquid Black & Brushed Silver Chrome shimmer */
+@keyframes metallic-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.silver-chrome-text {
+  background: linear-gradient(
+    105deg,
+    #8B929E 0%,
+    #E5E7EB 26%,
+    #FFFFFF 50%,
+    #B0B7C3 68%,
+    #6B7280 86%,
+    #E5E7EB 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallic-sweep 4.6s ease-in-out infinite;
+}
+
+.silver-hairline-flow {
+  background: linear-gradient(90deg, #18181B 0%, #9CA3AF 35%, #FFFFFF 52%, #71717A 74%, #18181B 100%);
+  background-size: 240% 100%;
+  animation: metallic-sweep 4.8s linear infinite;
+}
+
+/* Smooth left-to-right writing reveal for Hero name */
+@keyframes name-write-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-name-write {
+  animation: name-write-wipe 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes write-cursor-sweep {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  92% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-write-cursor {
+  animation: write-cursor-sweep 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Signature SVG stroke draw animation */
+@keyframes signature-draw {
+  0% {
+    stroke-dashoffset: 480;
+    opacity: 0.2;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-signature-stroke {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: signature-draw 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Kinetic mask rise & glide */
+@keyframes text-mask-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 106%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.animate-text-mask-rise {
+  animation: text-mask-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes intro-soft-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-intro-fade {
+  animation: intro-soft-fade 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes banner-text-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.banner-text-glide {
+  animation: banner-text-glide 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes banner-text-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-text-drift {
+  animation: banner-text-drift 4.2s ease-in-out infinite;
+}
+
+@keyframes subtle-tracking-pulse {
+  0%, 100% {
+    letter-spacing: 0.16em;
+  }
+  50% {
+    letter-spacing: 0.24em;
+  }
+}
+
+.animate-tracking-pulse {
+  animation: subtle-tracking-pulse 4.8s ease-in-out infinite;
+}
+
+/* Sweeping silver sheen across banners */
+@keyframes banner-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.banner-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  animation: banner-sheen 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Letter-by-letter crisp 2D writing reveal */
+@keyframes letter-write-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-letter-write {
+  display: inline-block;
+  animation: letter-write-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* DetoxVectors Neon Hacker Banner Animations */
+.detox-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 136, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+@keyframes detox-scan-sweep {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(560%);
+    opacity: 0;
+  }
+}
+
+.detox-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 136, 0.12) 50%,
+    rgba(0, 229, 255, 0.16) 80%,
+    transparent 100%
+  );
+  animation: detox-scan-sweep 5.4s linear infinite;
+}
+
+@keyframes detox-neon-pulse {
+  0%, 100% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 18px rgba(0, 255, 136, 0.42), 0 0 42px rgba(0, 229, 255, 0.22);
+  }
+  50% {
+    background-position: 100% 50%;
+    text-shadow: 0 0 24px rgba(0, 229, 255, 0.5), 0 0 54px rgba(0, 255, 136, 0.28);
+  }
+}
+
+.detox-neon-title {
+  background: linear-gradient(95deg, #00FF88 0%, #E6FFF5 38%, #00E5FF 68%, #00FF88 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: detox-neon-pulse 4s ease-in-out infinite;
+}
+
+.detox-neon-line {
+  background: linear-gradient(90deg, #00FF88 0%, #00E5FF 55%, transparent 100%);
+  background-size: 200% 100%;
+  animation: metallic-sweep 3.8s linear infinite;
+}
+
+/* Slow Ken Burns cinematic motion */
+@keyframes ken-burns-motion {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-motion 14s ease-in-out infinite;
+}
+
+/* Gentle floating motion */
+@keyframes float-editorial {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-editorial {
+  animation: float-editorial 5.8s ease-in-out infinite;
+}
+
+/* Dual-direction infinite marquee banners */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 28s linear infinite;
+}
+
+@keyframes quote-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9CA3AF, #27272A);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-caret,
+  .marquee-track,
+  .marquee-track-reverse,
+  .animate-ken-burns,
+  .animate-float-editorial,
+  .animate-text-mask-rise,
+  .animate-text-drift,
+  .animate-tracking-pulse,
+  .animate-name-write,
+  .animate-write-cursor,
+  .animate-signature-stroke,
+  .animate-intro-fade,
+  .animate-letter-write,
+  .detox-scanline,
+  .detox-neon-title,
+  .detox-neon-line,
+  .silver-chrome-text,
+  .silver-hairline-flow,
+  .banner-sheen::after,
+  .page-enter,
+  .banner-text-glide {
+    animation: none !important;
+  }
+  .animate-name-write {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .animate-write-cursor {
+    display: none !important;
+  }
+  .animate-signature-stroke {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .silver-chrome-text {
+    color: #E5E7EB !important;
+    background: none !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

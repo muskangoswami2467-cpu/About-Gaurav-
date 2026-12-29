@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Primitives ===
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'iamgauravgoswamii@gmail.com';
+    }
+
+    function isValidOptionalUrl(val, maxLen) {
+      return val is string
+        && val.size() <= maxLen
+        && (val.size() == 0
+          || val.matches('^https://.*')
+          || val.matches('^http://.*')
+          || val.matches('^/src/assets/.*'));
+    }
+
+    // === Entity Validation Blueprints ===
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'fullName', 'roleLine', 'location', 'email',
+          'instagramHandle', 'instagramUrl', 'githubUrl',
+          'bioShort', 'quote', 'aboutStory', 'ownerId', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'roleLine', 'location', 'email',
+          'instagramHandle', 'instagramUrl', 'telegramHandle', 'telegramUrl', 'githubUrl',
+          'bioShort', 'quote', 'aboutStory', 'ownerId', 'updatedAt',
+          'detoxName', 'detoxTagline', 'detoxUrl',
+          'announcementText', 'spotlightQuote',
+          'enableIntro', 'showDetoxBanner', 'showGojoSpotlight',
+          'showCommandBar', 'showGallery', 'showQuotes',
+          'showProjects', 'showContact'
+        ])
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80
+        && data.roleLine is string && data.roleLine.size() <= 100
+        && data.location is string && data.location.size() <= 100
+        && data.email is string && data.email.size() <= 120
+        && data.instagramHandle is string && data.instagramHandle.size() <= 60
+        && isValidOptionalUrl(data.instagramUrl, 220)
+        && (!('telegramHandle' in data) || (data.telegramHandle is string && data.telegramHandle.size() <= 60))
+        && (!('telegramUrl' in data) || isValidOptionalUrl(data.telegramUrl, 220))
+        && isValidOptionalUrl(data.githubUrl, 220)
+        && data.bioShort is string && data.bioShort.size() <= 360
+        && data.quote is string && data.quote.size() <= 240
+        && data.aboutStory is string && data.aboutStory.size() <= 1500
+        && (!('detoxName' in data) || (data.detoxName is string && data.detoxName.size() <= 60))
+        && (!('detoxTagline' in data) || (data.detoxTagline is string && data.detoxTagline.size() <= 320))
+        && (!('detoxUrl' in data) || isValidOptionalUrl(data.detoxUrl, 240))
+        && (!('announcementText' in data) || (data.announcementText is string && data.announcementText.size() <= 160))
+        && (!('spotlightQuote' in data) || (data.spotlightQuote is string && data.spotlightQuote.size() <= 180))
+        && (!('enableIntro' in data) || data.enableIntro is bool)
+        && (!('showDetoxBanner' in data) || data.showDetoxBanner is bool)
+        && (!('showGojoSpotlight' in data) || data.showGojoSpotlight is bool)
+        && (!('showCommandBar' in data) || data.showCommandBar is bool)
+        && (!('showGallery' in data) || data.showGallery is bool)
+        && (!('showQuotes' in data) || data.showQuotes is bool)
+        && (!('showProjects' in data) || data.showProjects is bool)
+        && (!('showContact' in data) || data.showContact is bool)
+        && data.ownerId is string && data.ownerId == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'filterGroup', 'year', 'image',
+          'summary', 'challenge', 'stack', 'liveUrl', 'sourceUrl',
+          'featured', 'isPublic', 'order', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'filterGroup', 'year', 'image',
+          'summary', 'challenge', 'stack', 'liveUrl', 'sourceUrl',
+          'featured', 'isPublic', 'order', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.filterGroup in ['web', 'ui', 'app']
+        && data.year is string && data.year.size() <= 10
+        && isValidOptionalUrl(data.image, 500)
+        && data.summary is string && data.summary.size() <= 600
+        && data.challenge is string && data.challenge.size() <= 500
+        && data.stack is list && data.stack.size() <= 10
+        && (data.stack.size() == 0 || (data.stack[0] is string && data.stack[0].size() <= 40))
+        && isValidOptionalUrl(data.liveUrl, 260)
+        && isValidOptionalUrl(data.sourceUrl, 260)
+        && data.featured is bool
+        && data.isPublic is bool
+        && (data.order is int || data.order is float)
+        && data.ownerId is string && data.ownerId == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'message', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'message', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 1500
+        && data.createdAt == request.time;
+    }
+
+    // === Public Portfolio Site Settings (/settings/site) ===
+    match /settings/{docId} {
+      allow get: if isValidId(docId) && docId == 'site';
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(docId) && docId == 'site' && isValidSiteSettings(incoming());
+      allow update: if isAdmin()
+        && isValidId(docId)
+        && docId == 'site'
+        && isValidSiteSettings(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'roleLine', 'location', 'email',
+          'instagramHandle', 'instagramUrl', 'telegramHandle', 'telegramUrl', 'githubUrl',
+          'bioShort', 'quote', 'aboutStory', 'updatedAt',
+          'detoxName', 'detoxTagline', 'detoxUrl',
+          'announcementText', 'spotlightQuote',
+          'enableIntro', 'showDetoxBanner', 'showGojoSpotlight',
+          'showCommandBar', 'showGallery', 'showQuotes',
+          'showProjects', 'showContact'
+        ]);
+      allow delete: if false;
+    }
+
+    // === Portfolio Projects (/projects/{projectId}) ===
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'filterGroup', 'year', 'image',
+          'summary', 'challenge', 'stack', 'liveUrl', 'sourceUrl',
+          'featured', 'isPublic', 'order', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // === Contact Messages (/messages/{messageId}) ===
+    match /messages/{messageId} {
+      allow create: if isValidId(messageId) && isValidMessage(incoming());
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(messageId);
+    }
+  }
+}
